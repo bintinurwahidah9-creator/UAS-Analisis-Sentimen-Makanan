@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Beranda · RasaRasa AI{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> SMART FOOD REVIEW ANALYSIS</span>
+        <h1>Pahami setiap rasa,<br><em>di balik setiap ulasan.</em></h1>
+        <p>Ubah opini pelanggan menjadi insight yang lebih bermakna dengan analisis sentimen berbasis Natural Language Processing.</p>
+        <a class="text-link" href="#analyze">Mulai analisis <span>↘</span></a>
+    </div>
+    <div class="hero-art">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="food-emoji">🍜</div>
+        <div class="floating-note note-top">Good taste ✦</div>
+        <div class="floating-note note-bottom">Made with insight</div>
+        <div class="art-caption">A little taste of<br>customer happiness.</div>
+    </div>
+</section>
+
+<section class="analysis-section" id="analyze">
+    <div class="section-heading">
+        <span class="eyebrow">LET'S GET STARTED</span>
+        <h2>Apa kata pelanggan?</h2>
+        <p>Masukkan ulasan makanan dan biarkan AI membaca sentimennya.</p>
+    </div>
+
+    <div class="analysis-card">
+        <form action="{{ url_for('predict') }}" method="POST">
+            <label for="review">Tulis ulasan di sini</label>
+            <textarea id="review" name="review" rows="5" maxlength="3000"
+                placeholder="Contoh: Makanannya enak banget, porsinya banyak dan pelayanannya ramah..." required></textarea>
+            <div class="form-bottom">
+                <span>Gunakan ulasan berbahasa Indonesia.</span>
+                <button class="button-primary" type="submit">Analisis ulasan <span>→</span></button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="steps-row">
+    <div><span>01</span><strong>Tulis ulasan</strong><small>Masukkan pengalaman pelanggan.</small></div>
+    <div><span>02</span><strong>AI menganalisis</strong><small>Model NLP membaca pola kata.</small></div>
+    <div><span>03</span><strong>Lihat hasil</strong><small>Temukan kategori sentimennya.</small></div>
+</section>
+{% endblock %}

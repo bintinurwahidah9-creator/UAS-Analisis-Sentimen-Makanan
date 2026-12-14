@@ -1,0 +1,1 @@
+ulasan_makanan.csv saat ini hanya berisi header. Unduh dua CSV dari https://zenodo.org/records/19238471, simpan sebagai raw_houma.csv dan raw_all_outlets.csv di folder ini, lalu jalankan python prepare_dataset.py dari folder utama proyek.

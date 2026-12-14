@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Hasil Analisis · RasaRasa AI{% endblock %}
+{% block content %}
+<section class="result-wrap">
+    <a class="back-link" href="{{ url_for('index') }}">← Kembali ke beranda</a>
+    <div class="section-heading centered">
+        <span class="eyebrow">ANALYSIS COMPLETE</span>
+        <h1>Ini hasil pembacaan kami.</h1>
+        <p>Berikut hasil klasifikasi sentimen dari ulasan yang kamu masukkan.</p>
+    </div>
+
+    <div class="result-card">
+        <span class="result-label">ULASAN PELANGGAN</span>
+        <p class="review-quote">“{{ result.review }}”</p>
+        <div class="result-divider"></div>
+        <span class="result-label">HASIL SENTIMEN</span>
+        <div class="sentiment-result {{ result.sentiment }}">
+            {% if result.sentiment == "positif" %}😊
+            {% elif result.sentiment == "negatif" %}☹️
+            {% else %}😐{% endif %}
+            <strong>{{ result.sentiment|capitalize }}</strong>
+        </div>
+        <div class="confidence-row">
+            <span>Tingkat keyakinan model</span>
+            <strong>{{ "%.2f"|format(result.confidence) }}%</strong>
+        </div>
+        <div class="confidence-track">
+            <div class="confidence-fill {{ result.sentiment }}" style="width: {{ result.confidence }}%"></div>
+        </div>
+        <p class="small-note">Nilai keyakinan merupakan probabilitas kelas tertinggi dari model, bukan jaminan bahwa prediksi selalu benar.</p>
+    </div>
+    <div class="center-action">
+        <a class="button-primary" href="{{ url_for('index') }}">Analisis ulasan lain →</a>
+        <a class="button-quiet" href="{{ url_for('dashboard') }}">Lihat dashboard</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · RasaRasa AI{% endblock %}
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <span class="eyebrow">YOUR FOOD REVIEW OVERVIEW</span>
+        <h1>Dashboard insight.</h1>
+        <p>Ringkasan hasil analisis ulasan yang dilakukan melalui aplikasi.</p>
+    </div>
+    <a class="button-primary" href="{{ url_for('index') }}">+ Analisis baru</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card stat-total"><span>Total analisis</span><strong>{{ total }}</strong><small>Ulasan yang diproses</small></article>
+    <article class="stat-card"><span>😊 Positif</span><strong>{{ summary.positif }}</strong><small>Pengalaman baik</small></article>
+    <article class="stat-card"><span>☹️ Negatif</span><strong>{{ summary.negatif }}</strong><small>Perlu perhatian</small></article>
+    <article class="stat-card"><span>😐 Netral</span><strong>{{ summary.netral }}</strong><small>Opini netral</small></article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">SENTIMENT OVERVIEW</span><h2>Komposisi sentimen</h2></div></div>
+        {% set max_count = [summary.positif, summary.negatif, summary.netral, 1]|max %}
+        {% for label, count, color in [
+            ("Positif", summary.positif, "positive"),
+            ("Negatif", summary.negatif, "negative"),
+            ("Netral", summary.netral, "neutral")
+        ] %}
+        <div class="bar-item">
+            <div class="bar-label"><span>{{ label }}</span><strong>{{ count }}</strong></div>
+            <div class="bar-track"><div class="bar-fill {{ color }}" style="width: {{ (count / max_count * 100) }}%"></div></div>
+        </div>
+        {% endfor %}
+        <p class="small-note">Grafik dihitung dari riwayat prediksi aplikasi, bukan dari seluruh data training.</p>
+    </article>
+
+    <article class="panel model-panel">
+        <span class="eyebrow">MODEL PERFORMANCE</span>
+        <h2>Evaluasi model</h2>
+        {% if evaluation %}
+            <div class="accuracy-number">{{ "%.2f"|format(evaluation.accuracy * 100) }}<small>%</small></div>
+            <p>Accuracy pada data testing</p>
+            <div class="mini-metrics">
+                <div><strong>{{ evaluation.total_data }}</strong><span>Total data</span></div>
+                <div><strong>{{ evaluation.training_data }}</strong><span>Training</span></div>
+                <div><strong>{{ evaluation.testing_data }}</strong><span>Testing</span></div>
+            </div>
+        {% else %}
+            <p>Jalankan train_model.py untuk menampilkan evaluasi model.</p>
+        {% endif %}
+    </article>
+</section>
+
+<section class="panel history-panel">
+    <div class="panel-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Riwayat analisis</h2></div></div>
+    {% if recent %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Ulasan</th><th>Sentimen</th><th>Keyakinan</th><th>Waktu</th></tr></thead>
+            <tbody>
+            {% for item in recent %}
+                <tr>
+                    <td class="review-cell">{{ item.review }}</td>
+                    <td><span class="pill {{ item.sentiment }}">{{ item.sentiment|capitalize }}</span></td>
+                    <td>{{ "%.1f"|format(item.confidence) }}%</td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-state">Belum ada riwayat. Coba analisis ulasan pertamamu.</p>
+    {% endif %}
+</section>
+{% endblock %}
